@@ -23,7 +23,8 @@ if($click -eq "ok"){
         try{
         $selectedWorkflowItem=Get-Item $selectedOption
         $wfName=$selectedWorkflowItem.Name
-        $workflowSubItems = @(Get-ChildItem -Path $selectedWorkflowItem -Recurse)
+        $workflowPath = "master:\" + $selectedWorkflowItem.Paths.FullPath.TrimStart("/").Replace("/", "\")
+        $workflowSubItems = @(Get-ChildItem -Path $workflowPath -Recurse)
         #$query = "fast:/sitecore/content//*[@__Workflow='$selectedOption']"
     #$itemList = Get-Item -Path "master:" -Query $query
     
